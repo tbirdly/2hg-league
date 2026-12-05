@@ -13,7 +13,7 @@ export default async function NewMatchPage({ searchParams }: PageProps<"/admin/m
   if (!(await isAdmin())) redirect("/admin");
   const data = await loadLeague();
   // Teams can be pre-filled from the Pairings page: ?a=1,2&b=3,4
-  const { a, b } = await searchParams;
+  const { a, b, g } = await searchParams;
   const ids = (v: unknown) =>
     (typeof v === "string" ? v.split(",") : [])
       .map(Number)
@@ -22,6 +22,16 @@ export default async function NewMatchPage({ searchParams }: PageProps<"/admin/m
   const [b1, b2] = ids(b);
   const seat = (playerId?: number) => (playerId ? { playerId, colors: "" } : undefined);
   const presetSeats = { a1: seat(a1), a2: seat(a2), b1: seat(b1), b2: seat(b2) };
+  // Games can come from the life counter: ?g=A.12.0,B.0.4 (winner.lifeA.lifeB)
+  const lifeNum = (v: string) => {
+    const n = Number(v);
+    return v !== "" && Number.isInteger(n) && Math.abs(n) <= 999 ? n : null;
+  };
+  const presetGames = (typeof g === "string" ? g.split(",") : [])
+    .slice(0, 3)
+    .map((x) => x.split("."))
+    .filter(([w]) => w === "A" || w === "B")
+    .map(([w, la = "", lb = ""]) => ({ winnerSide: w, lifeA: lifeNum(la), lifeB: lifeNum(lb) }));
   const today = leagueToday();
   return (
     <div>
@@ -33,6 +43,7 @@ export default async function NewMatchPage({ searchParams }: PageProps<"/admin/m
           defaultSetName={data.matches.find((m) => m.set?.code)?.set?.name ?? ""}
           today={today}
           presetSeats={presetSeats}
+          presetGames={presetGames}
         />
       </Card>
     </div>

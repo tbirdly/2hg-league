@@ -208,6 +208,7 @@ export function MatchForm({
   defaultSetName,
   initial,
   presetSeats,
+  presetGames,
 }: {
   players: Option[];
   sets: (Option & { code: string | null })[];
@@ -216,7 +217,10 @@ export function MatchForm({
   initial?: MatchInitial;
   /** Players to pre-select on a new match (from the Pairings page). */
   presetSeats?: MatchInitial["seats"];
+  /** Game results to pre-fill on a new match (from the life counter). */
+  presetGames?: MatchInitial["games"];
 }) {
+  const games = initial?.games ?? presetGames ?? [];
   const [error, setError] = useState<string>();
   const [pending, startTransition] = useTransition();
   const formRef = useRef<HTMLFormElement>(null);
@@ -296,15 +300,15 @@ export function MatchForm({
             </div>
             <div>
               <div className="mb-1 text-xs text-muted">Winner</div>
-              <SideToggle name={`g${n}_winner`} required={n < 3} initial={initial?.games[n - 1]?.winnerSide} />
+              <SideToggle name={`g${n}_winner`} required={n < 3} initial={games[n - 1]?.winnerSide} />
             </div>
             <div>
               <div className="mb-1 text-xs text-muted">Team A life</div>
-              <input name={`g${n}_lifeA`} defaultValue={initial?.games[n - 1]?.lifeA ?? ""} type="number" min={-999} max={999} className="field" inputMode="numeric" />
+              <input name={`g${n}_lifeA`} defaultValue={games[n - 1]?.lifeA ?? ""} type="number" min={-999} max={999} className="field" inputMode="numeric" />
             </div>
             <div>
               <div className="mb-1 text-xs text-muted">Team B life</div>
-              <input name={`g${n}_lifeB`} defaultValue={initial?.games[n - 1]?.lifeB ?? ""} type="number" min={-999} max={999} className="field" inputMode="numeric" />
+              <input name={`g${n}_lifeB`} defaultValue={games[n - 1]?.lifeB ?? ""} type="number" min={-999} max={999} className="field" inputMode="numeric" />
             </div>
           </div>
         ))}

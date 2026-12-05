@@ -72,6 +72,7 @@ function Option({
 }) {
   const { teamA, teamB, timesTogether, lastTogether, teamAWinChance } = option;
   const recordHref = `/admin/matches/new?a=${teamA.map((x) => x.id).join(",")}&b=${teamB.map((x) => x.id).join(",")}`;
+  const lifeHref = `/life?a=${teamA.map((x) => x.id).join(",")}&b=${teamB.map((x) => x.id).join(",")}`;
   const team = (t: typeof teamA, chance: number) => (
     <div className="flex-1 rounded-lg bg-card-2/60 p-3">
       <div className={`font-semibold ${featured ? "text-lg" : ""}`}>
@@ -96,9 +97,14 @@ function Option({
             ? "These partnerships haven't played yet."
             : `These partnerships have played ${timesTogether} time${timesTogether === 1 ? "" : "s"}${lastTogether ? `, last on ${formatDate(lastTogether)}` : ""}.`}
         </span>
-        <Link href={recordHref} className={featured ? "btn" : "btn-ghost"}>
-          Record this match
-        </Link>
+        <div className="flex gap-2">
+          <Link href={lifeHref} className="btn-ghost">
+            Life counter
+          </Link>
+          <Link href={recordHref} className={featured ? "btn" : "btn-ghost"}>
+            Record this match
+          </Link>
+        </div>
       </div>
     </section>
   );
