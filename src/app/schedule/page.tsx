@@ -6,7 +6,8 @@ import { Card, PageTitle } from "@/components/ui";
 import { getDb, schema } from "@/db";
 import { addDays, dayLabel, leagueToday, ME_COOKIE, weekDays, weekStartOf } from "@/lib/config";
 import { discordConfigured } from "@/lib/discord";
-import { askWeekAction, chooseMeAction, saveAvailabilityAction } from "./actions";
+import { askWeekAction, saveAvailabilityAction } from "./actions";
+import { MePicker } from "./me-picker";
 
 export const metadata = { title: "Schedule" };
 
@@ -150,26 +151,15 @@ export default async function SchedulePage({ searchParams }: PageProps<"/schedul
       </Card>
 
       <Card title={me ? `Your days, ${me.name.split(" ")[0]}` : "Your days"}>
-        <form action={chooseMeAction} className="mb-4 flex flex-wrap items-center gap-2 text-sm">
-          <input type="hidden" name="weekStart" value={week} />
-          <label className="text-muted" htmlFor="me">
-            I&apos;m
-          </label>
-          <select id="me" name="playerId" className="field w-auto" defaultValue={me?.id ?? ""} required>
-            <option value="" disabled>
-              Pick your name
-            </option>
-            {players.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name}
-              </option>
-            ))}
-          </select>
-          <button className="btn-ghost">{me ? "Switch" : "Continue"}</button>
-        </form>
+        <MePicker
+          key={me?.id ?? "none"}
+          players={players.map((p) => ({ id: p.id, name: p.name }))}
+          meId={me?.id ?? null}
+          week={week}
+        />
 
         {me && (
-          <form action={saveAvailabilityAction} className="space-y-4">
+          <form key={me.id} action={saveAvailabilityAction} className="space-y-4">
             <input type="hidden" name="playerId" value={me.id} />
             <input type="hidden" name="weekStart" value={week} />
             <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
