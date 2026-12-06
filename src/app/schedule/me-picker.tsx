@@ -10,11 +10,9 @@ import { chooseMeAction } from "./actions";
 export function MePicker({
   players,
   meId,
-  week,
 }: {
   players: { id: number; name: string }[];
   meId: number | null;
-  week: string;
 }) {
   const [value, setValue] = useState(meId ? String(meId) : "");
   const [pending, startTransition] = useTransition();
@@ -28,13 +26,11 @@ export function MePicker({
         name="playerId"
         className="field w-auto"
         value={value}
-        disabled={pending}
+        aria-busy={pending}
         onChange={(e) => {
           setValue(e.target.value);
-          const fd = new FormData();
-          fd.set("playerId", e.target.value);
-          fd.set("weekStart", week);
-          startTransition(() => chooseMeAction(fd));
+          const id = Number(e.target.value);
+          startTransition(() => chooseMeAction(id));
         }}
       >
         <option value="" disabled>
@@ -46,7 +42,6 @@ export function MePicker({
           </option>
         ))}
       </select>
-      {pending && <span className="text-muted">Switching…</span>}
     </div>
   );
 }

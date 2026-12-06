@@ -43,11 +43,11 @@ async function rememberMe(playerId: number) {
   (await cookies()).set(ME_COOKIE, String(playerId), { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
 }
 
-export async function chooseMeAction(form: FormData) {
-  const player = await playerFrom(form);
-  const week = validWeek(form.get("weekStart"));
+/** Remembers who is filling in the schedule. Setting the cookie re-renders the page in place. */
+export async function chooseMeAction(playerId: number) {
+  const db = await getDb();
+  const [player] = await db.select().from(schema.players).where(eq(schema.players.id, Number(playerId)));
   if (player) await rememberMe(player.id);
-  redirect(`/schedule${week ? `?week=${week}` : ""}`);
 }
 
 /** Saves the days a player can make in one week, then announces any day that now works for all four. */

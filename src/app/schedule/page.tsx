@@ -152,10 +152,8 @@ export default async function SchedulePage({ searchParams }: PageProps<"/schedul
 
       <Card title={me ? `Your days, ${me.name.split(" ")[0]}` : "Your days"}>
         <MePicker
-          key={me?.id ?? "none"}
           players={players.map((p) => ({ id: p.id, name: p.name }))}
           meId={me?.id ?? null}
-          week={week}
         />
 
         {me && (
