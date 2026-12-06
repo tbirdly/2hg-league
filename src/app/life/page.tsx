@@ -14,10 +14,11 @@ export default async function LifePage({ searchParams }: PageProps<"/life">) {
     (typeof v === "string" ? v.split(",") : []).map(Number).filter((id) => players.some((p) => p.id === id)).slice(0, 2);
   let teamA = ids(a);
   let teamB = ids(b);
-  if (teamA.length !== 2 || teamB.length !== 2) {
+  const fromLink = teamA.length === 2 && teamB.length === 2;
+  if (!fromLink) {
     const best = data.players.length === 4 ? pairingOptions(data, data.players)[0] : undefined;
     teamA = best ? best.teamA.map((p) => p.id) : [];
     teamB = best ? best.teamB.map((p) => p.id) : [];
   }
-  return <LifeTracker players={players} suggestedA={teamA} suggestedB={teamB} />;
+  return <LifeTracker players={players} suggestedA={teamA} suggestedB={teamB} fromLink={fromLink} />;
 }

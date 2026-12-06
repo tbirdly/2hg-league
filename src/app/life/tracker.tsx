@@ -45,24 +45,33 @@ export function LifeTracker({
   players,
   suggestedA,
   suggestedB,
+  fromLink,
 }: {
   players: Player[];
   suggestedA: number[];
   suggestedB: number[];
+  /** True when the teams came from a link (e.g. the Pairings page), which wins over a saved match with other teams. */
+  fromLink: boolean;
 }) {
   const [state, setState] = useState<State>(() => fresh({ A: suggestedA, B: suggestedB }));
   const [loaded, setLoaded] = useState(false);
+  const [choosingTeams, setChoosingTeams] = useState(false);
 
   // Pick up a game in progress (e.g. after the phone locks or the page reloads).
   useEffect(() => {
     const saved = load();
+    const sameTeams = (x: number[], y: number[]) => [...x].sort().join() === [...y].sort().join();
+    const linkMatches = saved && sameTeams(saved.teams.A, suggestedA) && sameTeams(saved.teams.B, suggestedB);
     // Restored after mount so the server render and first client render match.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (saved?.started) setState(saved);
+    if (saved?.started && (!fromLink || linkMatches)) setState(saved);
     setLoaded(true);
+    // Only on first load.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
-    if (loaded) save(state);
+    // Only a started match is saved, so opening a link for other teams leaves a saved match alone until Start.
+    if (loaded && state.started) save(state);
   }, [state, loaded]);
 
   // Keep the screen awake while the counter is open.
@@ -82,8 +91,24 @@ export function LifeTracker({
   const names = (side: Side) =>
     state.teams[side].map((id) => players.find((p) => p.id === id)?.name ?? "?").join(" & ") || `Team ${side}`;
 
-  if (!state.started) {
-    return <Setup players={players} state={state} setState={setState} />;
+  if (!state.started || choosingTeams) {
+    return (
+      <Setup
+        players={players}
+        initialTeams={state.teams}
+        inProgress={state.started}
+        onStart={(teams) => {
+          // Fixing who's on which team keeps the life totals and games; Start over clears them.
+          setState((s) => (s.started ? { ...s, teams } : { ...fresh(teams), started: true }));
+          setChoosingTeams(false);
+        }}
+        onStartOver={(teams) => {
+          setState({ ...fresh(teams), started: true });
+          setChoosingTeams(false);
+        }}
+        onCancel={() => setChoosingTeams(false)}
+      />
+    );
   }
 
   const wins = { A: state.games.filter((g) => g.winner === "A").length, B: state.games.filter((g) => g.winner === "B").length };
@@ -111,9 +136,6 @@ export function LifeTracker({
       life: { A: START_LIFE, B: START_LIFE },
       history: [],
     }));
-  const reset = () => {
-    if (confirmReset()) setState((s) => ({ ...fresh(s.teams) }));
-  };
 
   const logHref =
     `/admin/matches/new?a=${state.teams.A.join(",")}&b=${state.teams.B.join(",")}` +
@@ -162,8 +184,8 @@ export function LifeTracker({
             </button>
           </>
         )}
-        <button className="btn-ghost" onClick={reset} aria-label="Reset or change teams">
-          ⟲
+        <button className="btn-ghost" onClick={() => setChoosingTeams(true)}>
+          Teams
         </button>
         <Link href="/" className="btn-ghost" aria-label="Close">
           ✕
@@ -180,10 +202,6 @@ export function LifeTracker({
       />
     </div>
   );
-}
-
-function confirmReset() {
-  return window.confirm("Start over? This clears the current match.");
 }
 
 function TeamPanel({
@@ -264,14 +282,20 @@ function TeamPanel({
 
 function Setup({
   players,
-  state,
-  setState,
+  initialTeams,
+  inProgress,
+  onStart,
+  onStartOver,
+  onCancel,
 }: {
   players: Player[];
-  state: State;
-  setState: (s: State) => void;
+  initialTeams: Record<Side, number[]>;
+  inProgress: boolean;
+  onStart: (teams: Record<Side, number[]>) => void;
+  onStartOver: (teams: Record<Side, number[]>) => void;
+  onCancel: () => void;
 }) {
-  const [teams, setTeams] = useState(state.teams);
+  const [teams, setTeams] = useState(initialTeams);
   const pick = (side: Side, slot: number, id: number) =>
     setTeams((t) => {
       const next = { A: [...t.A], B: [...t.B] };
@@ -310,10 +334,27 @@ function Setup({
           ))}
         </fieldset>
       ))}
-      <button className="btn w-full py-3 text-base" disabled={!ready} onClick={() => setState({ ...fresh(teams), started: true })}>
-        Start
+      <button className="btn w-full py-3 text-base" disabled={!ready} onClick={() => onStart(teams)}>
+        {inProgress ? "Save teams" : "Start"}
       </button>
       {!ready && <p className="text-center text-xs text-muted">Pick four different players.</p>}
+      {inProgress && (
+        <div className="space-y-2">
+          <p className="text-center text-xs text-muted">Saving keeps the life totals and games won so far.</p>
+          <div className="flex gap-2">
+            <button className="btn-ghost flex-1 py-2" onClick={onCancel}>
+              Back to game
+            </button>
+            <button
+              className="btn-ghost flex-1 py-2 text-loss"
+              disabled={!ready}
+              onClick={() => window.confirm("Start a new match? This clears the life totals and games.") && onStartOver(teams)}
+            >
+              Start over
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
