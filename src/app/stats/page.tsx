@@ -51,8 +51,8 @@ export default async function StatsPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <CardPicks data={data} kind="mvc" title="MVC: Most Valuable Cards" />
-        <CardPicks data={data} kind="lvc" title="LVC: Least Valuable Cards" />
+        <CardPicks data={data} kind="mvc" title="MIC: Most Impactful Cards" />
+        <CardPicks data={data} kind="lvc" title="LIC: Least Impactful Cards" />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -142,7 +142,7 @@ export default async function StatsPage() {
 function CardPicks({ data, kind, title }: { data: LeagueData; kind: CardPickKind; title: string }) {
   const cards = cardPickCounts(data.matches, kind);
   const players = cardPickPlayerCounts(data, kind);
-  const label = kind.toUpperCase();
+  const label = kind === "mvc" ? "MIC" : "LIC";
   return (
     <Card title={title}>
       {cards.length === 0 ? (

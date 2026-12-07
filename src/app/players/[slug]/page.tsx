@@ -45,7 +45,7 @@ export default async function PlayerPage({ params }: PageProps<"/players/[slug]"
     { label: "Points", value: String(r.points) },
     { label: "Best win streak", value: String(r.longestWinStreak) },
     {
-      label: "MVC / LVC",
+      label: "MIC / LIC",
       value: `${data.matches.filter((m) => m.mvc?.player?.id === player.id).length} / ${data.matches.filter((m) => m.lvc?.player?.id === player.id).length}`,
     },
   ];

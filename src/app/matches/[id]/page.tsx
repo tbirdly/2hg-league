@@ -61,8 +61,8 @@ export default async function MatchPage({ params }: PageProps<"/matches/[id]">) 
       {(m.mvc || m.lvc) && (
         <div className="grid gap-4 sm:grid-cols-2">
           {([
-            ["MVC: Most Valuable Card", m.mvc],
-            ["LVC: Least Valuable Card", m.lvc],
+            ["MIC: Most Impactful Card", m.mvc],
+            ["LIC: Least Impactful Card", m.lvc],
           ] as const).map(([title, pick]) =>
             pick ? (
               <Card key={title} title={title}>

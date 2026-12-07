@@ -150,13 +150,13 @@ export function MatchCard({ m }: { m: FullMatch }) {
         <div className="mt-2 space-y-0.5 text-xs text-muted">
           {m.mvc && (
             <div className="truncate">
-              MVC: <span className="text-accent">{m.mvc.name}</span>
+              MIC: <span className="text-accent">{m.mvc.name}</span>
               {m.mvc.player && ` (${firstName(m.mvc.player.name)})`}
             </div>
           )}
           {m.lvc && (
             <div className="truncate">
-              LVC: <span className="text-loss">{m.lvc.name}</span>
+              LIC: <span className="text-loss">{m.lvc.name}</span>
               {m.lvc.player && ` (${firstName(m.lvc.player.name)})`}
             </div>
           )}

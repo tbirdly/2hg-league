@@ -110,7 +110,7 @@ async function parseMatchForm(form: FormData, db: Db) {
 
   const mvc = cardPick(form, "mvc");
   const lvc = cardPick(form, "lvc");
-  for (const [label, pick] of [["MVC", mvc], ["LVC", lvc]] as const) {
+  for (const [label, pick] of [["MIC", mvc], ["LIC", lvc]] as const) {
     if (pick.playerId && !seats.some((s) => s.playerId === pick.playerId)) {
       return { error: `The ${label}'s player has to be one of the four players in the match.` } as const;
     }

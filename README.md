@@ -9,15 +9,15 @@ Teams change every session, so the site keeps a record for each **player** (the 
 - Every best-of-3 match: date, set, format, both teams, and the colors each player's deck used
 - Every game: who won and each team's final life total
 - Standings: 3 points per match win, tiebreaker game win %
-- MVC (Most Valuable Card) and LVC (Least Valuable Card) for each match, with card search and images from Scryfall, plus who played each
-- Player pages: record with each teammate, win rate by color, MVC and LVC counts
+- MIC (Most Impactful Card) and LIC (Least Impactful Card) for each match, with card search and images from Scryfall, plus who played each
+- Player pages: record with each teammate, win rate by color, MIC and LIC counts
 - Teams: record for every pairing and head-to-head results
 - Ratings: Elo-style player ratings (start at 1500; team strength is the average of both players, K = 32)
 - Pairings page: suggests tonight's teams so partners rotate, with a button that pre-fills the match form
 - Life counter (/life): full-screen phone counter for both teams (starts at 30), tracks the best of 3 and fills in the match form when it ends
 - Rivalries on player pages: best and worst partner, nemesis, favorite opponent, record against each opponent
 - Schedule: each player ticks the days they can play this week or the next few; Discord tags people to fill it in and announces any day that works for all four
-- Stats: color and color-pair win rates, sweeps, closest games by final life, top MVC and LVC cards, per-set leaders
+- Stats: color and color-pair win rates, sweeps, closest games by final life, top MIC and LIC cards, per-set leaders
 
 ## Recording results
 

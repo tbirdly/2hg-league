@@ -49,9 +49,9 @@ export type FullMatch = {
   set: MtgSet | null;
   format: string | null;
   notes: string | null;
-  /** Most Valuable Card */
+  /** Most Impactful Card */
   mvc: MatchCardPick | null;
-  /** Least Valuable Card */
+  /** Least Impactful Card */
   lvc: MatchCardPick | null;
   sides: Record<Side, MatchSeat[]>;
   games: (typeof schema.games.$inferSelect)[];
@@ -367,7 +367,7 @@ export function formatDate(iso: string): string {
 
 export type CardPickKind = "mvc" | "lvc";
 
-/** How often each card was picked as MVC or LVC, most first. */
+/** How often each card was picked as MIC or LIC, most first. */
 export function cardPickCounts(matches: FullMatch[], kind: CardPickKind) {
   const map = new Map<string, { name: string; image: string | null; url: string | null; count: number }>();
   for (const m of matches) {
@@ -382,7 +382,7 @@ export function cardPickCounts(matches: FullMatch[], kind: CardPickKind) {
   return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
-/** Number of matches where each player played the MVC or LVC. */
+/** Number of matches where each player played the MIC or LIC. */
 export function cardPickPlayerCounts(data: LeagueData, kind: CardPickKind) {
   return data.players
     .map((player) => ({ player, count: data.matches.filter((m) => m[kind]?.player?.id === player.id).length }))

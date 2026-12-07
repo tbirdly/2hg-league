@@ -315,8 +315,8 @@ export function MatchForm({
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <CardPickFields prefix="mvc" title="MVC: Most Valuable Card" players={players} initial={initial?.mvc ?? null} />
-        <CardPickFields prefix="lvc" title="LVC: Least Valuable Card" players={players} initial={initial?.lvc ?? null} />
+        <CardPickFields prefix="mvc" title="MIC: Most Impactful Card" players={players} initial={initial?.mvc ?? null} />
+        <CardPickFields prefix="lvc" title="LIC: Least Impactful Card" players={players} initial={initial?.lvc ?? null} />
       </div>
 
       <div>

@@ -34,13 +34,13 @@ export const matches = pgTable("matches", {
   /** draft, sealed, constructed, other */
   format: text("format"),
   notes: text("notes"),
-  /** MVC (Most Valuable Card) of the match, looked up on Scryfall, and who played it. */
+  /** MIC (Most Impactful Card) of the match, looked up on Scryfall, and who played it. */
   mvcCardName: text("mvc_card_name"),
   mvcCardScryfallId: text("mvc_card_scryfall_id"),
   mvcCardImage: text("mvc_card_image"),
   mvcCardUrl: text("mvc_card_url"),
   mvcPlayerId: integer("mvc_player_id").references(() => players.id),
-  /** LVC (Least Valuable Card) of the match, and who played it. */
+  /** LIC (Least Impactful Card) of the match, and who played it. */
   lvcCardName: text("lvc_card_name"),
   lvcCardScryfallId: text("lvc_card_scryfall_id"),
   lvcCardImage: text("lvc_card_image"),
