@@ -12,15 +12,17 @@ export default async function MatchesPage({ searchParams }: PageProps<"/matches"
   const setId = typeof set === "string" ? Number(set) : undefined;
   const matches = setId ? data.matches.filter((m) => m.set?.id === setId) : data.matches;
 
+  // Only sets that have matches (a set from a deleted match stays saved but isn't shown).
+  const usedSets = data.sets.filter((s) => data.matches.some((m) => m.set?.id === s.id));
   return (
     <div>
       <PageTitle sub={`${matches.length} matches`}>Matches</PageTitle>
-      {data.sets.length > 1 && (
+      {usedSets.length > 1 && (
         <div className="mb-4 flex flex-wrap gap-2 text-sm">
           <Link href="/matches" className={`btn-ghost ${!setId ? "border-accent" : ""}`}>
             All sets
           </Link>
-          {data.sets.map((s) => (
+          {usedSets.map((s) => (
             <Link key={s.id} href={`/matches?set=${s.id}`} className={`btn-ghost ${setId === s.id ? "border-accent" : ""}`}>
               {s.name}
             </Link>
