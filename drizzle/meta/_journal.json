@@ -36,6 +36,13 @@
       "when": 1794668034908,
       "tag": "0004_weekly_schedule",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797046454684,
+      "tag": "0005_kids_present",
+      "breakpoints": true
     }
   ]
 }

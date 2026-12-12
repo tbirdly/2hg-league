@@ -1,0 +1,1 @@
+ALTER TABLE "matches" ADD COLUMN "kids_present" boolean DEFAULT false NOT NULL;

@@ -1,4 +1,5 @@
 import {
+  boolean,
   date,
   integer,
   pgTable,
@@ -34,6 +35,8 @@ export const matches = pgTable("matches", {
   /** draft, sealed, constructed, other */
   format: text("format"),
   notes: text("notes"),
+  /** Kids were around during the match (distracting). */
+  kidsPresent: boolean("kids_present").default(false).notNull(),
   /** MIC (Most Impactful Card) of the match, looked up on Scryfall, and who played it. */
   mvcCardName: text("mvc_card_name"),
   mvcCardScryfallId: text("mvc_card_scryfall_id"),

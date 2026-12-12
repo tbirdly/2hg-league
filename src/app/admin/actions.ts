@@ -142,6 +142,7 @@ async function parseMatchForm(form: FormData, db: Db) {
       setId,
       format: str(form, "format") || null,
       notes: str(form, "notes") || null,
+      kidsPresent: form.get("kidsPresent") === "on",
       mvcCardName: mvc.name,
       mvcCardScryfallId: mvc.scryfallId,
       mvcCardImage: mvc.image,

@@ -49,6 +49,7 @@ export type FullMatch = {
   set: MtgSet | null;
   format: string | null;
   notes: string | null;
+  kidsPresent: boolean;
   /** Most Impactful Card */
   mvc: MatchCardPick | null;
   /** Least Impactful Card */
@@ -98,6 +99,7 @@ export async function loadLeague(): Promise<LeagueData> {
       set: m.setId ? (setById.get(m.setId) ?? null) : null,
       format: m.format,
       notes: m.notes,
+      kidsPresent: m.kidsPresent,
       mvc: m.mvcCardName
         ? {
             name: m.mvcCardName,

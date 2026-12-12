@@ -139,7 +139,7 @@ export function MatchCard({ m }: { m: FullMatch }) {
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
         <span>{formatDate(m.playedOn)}</span>
         <span>
-          {[m.set?.name, m.format].filter(Boolean).join(" · ")}
+          {[m.set?.name, m.format, m.kidsPresent && "🧸 Kids"].filter(Boolean).join(" · ")}
         </span>
       </div>
       <div className="space-y-1.5 text-sm">

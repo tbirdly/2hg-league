@@ -95,6 +95,7 @@ export type MatchInitial = {
   setId: number | null;
   format: string | null;
   notes: string | null;
+  kidsPresent: boolean;
   seats: Record<"a1" | "a2" | "b1" | "b2", { playerId: number; colors: string } | undefined>;
   games: { winnerSide: string; lifeA: number | null; lifeB: number | null }[];
   mvc: CardPickInitial | null;
@@ -323,6 +324,11 @@ export function MatchForm({
         <label className="mb-1 block text-xs text-muted">Notes</label>
         <textarea name="notes" rows={2} defaultValue={initial?.notes ?? ""} className="field" placeholder="Big plays, trash talk…" />
       </div>
+
+      <label className="flex cursor-pointer items-center gap-2 text-sm">
+        <input type="checkbox" name="kidsPresent" defaultChecked={initial?.kidsPresent ?? false} className="h-4 w-4 accent-[var(--accent)]" />
+        Kids were present 🧸
+      </label>
 
       {error && <p className="text-sm text-loss">{error}</p>}
       <button className="btn w-full sm:w-auto" disabled={pending}>

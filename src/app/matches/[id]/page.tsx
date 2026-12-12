@@ -21,7 +21,7 @@ export default async function MatchPage({ params }: PageProps<"/matches/[id]">) 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <PageTitle sub={[formatDate(m.playedOn), m.set?.name, m.format].filter(Boolean).join(" · ")}>
+        <PageTitle sub={[formatDate(m.playedOn), m.set?.name, m.format, m.kidsPresent && "🧸 Kids were present"].filter(Boolean).join(" · ")}>
           {label("A")} vs {label("B")}
         </PageTitle>
         {admin && (
