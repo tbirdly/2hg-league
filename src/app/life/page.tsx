@@ -8,7 +8,7 @@ export default async function LifePage({ searchParams }: PageProps<"/life">) {
   await connection();
   const data = await loadLeague();
   const players = data.players.map((p) => ({ id: p.id, name: firstName(p.name) }));
-  // Teams can come from the Pairings page (?a=1,2&b=3,4); otherwise suggest tonight's split.
+  // Teams can come from the Pairings page (?a=1,2&b=3,4); otherwise suggest the next split.
   const { a, b } = await searchParams;
   const ids = (v: unknown) =>
     (typeof v === "string" ? v.split(",") : []).map(Number).filter((id) => players.some((p) => p.id === id)).slice(0, 2);

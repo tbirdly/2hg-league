@@ -10,7 +10,7 @@ export default async function PairingsPage({ searchParams }: PageProps<"/pairing
   const data = await loadLeague();
   const { p } = await searchParams;
   const chosenIds = (Array.isArray(p) ? p : p ? [p] : []).map(Number).filter(Boolean);
-  // With exactly four players in the league, they're tonight's four by default.
+  // With exactly four players in the league, they're the next four by default.
   const four =
     chosenIds.length > 0
       ? data.players.filter((x) => chosenIds.includes(x.id))
@@ -22,12 +22,12 @@ export default async function PairingsPage({ searchParams }: PageProps<"/pairing
 
   return (
     <div className="space-y-6">
-      <PageTitle sub="Suggests tonight's teams so everyone rotates partners. Splits you've played least come first.">
+      <PageTitle sub="Suggests teams for your next match so everyone rotates partners. Splits you've played least come first.">
         Pairings
       </PageTitle>
 
       {data.players.length > 4 && (
-        <Card title="Who's playing tonight?">
+        <Card title="Who's playing next?">
           <form className="space-y-3">
             <div className="flex flex-wrap gap-2">
               {data.players.map((x) => (
@@ -85,7 +85,7 @@ function Option({
   );
   return (
     <section className={`rounded-xl border bg-card p-4 ${featured ? "border-accent/70" : "border-line"}`}>
-      {featured && <div className="mb-3 text-xs font-semibold uppercase tracking-wider text-accent">Tonight&apos;s suggestion</div>}
+      {featured && <div className="mb-3 text-xs font-semibold uppercase tracking-wider text-accent">Next suggested pairing</div>}
       <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
         {team(teamA, teamAWinChance)}
         <div className="text-center text-xs font-semibold text-muted">vs</div>
