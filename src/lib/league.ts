@@ -481,7 +481,7 @@ export function rivalries(data: LeagueData, playerId: number) {
 export type PairingOption = {
   teamA: [Player, Player];
   teamB: [Player, Player];
-  /** How many times each of the two teams has played together before. */
+  /** How many past matches had either of these partnerships (a match with both counts once). */
   timesTogether: number;
   /** Most recent date either of these teams played together, or null. */
   lastTogether: string | null;
@@ -498,8 +498,7 @@ export function pairingOptions(data: LeagueData, four: Player[]): PairingOption[
   const ratings = new Map(playerRatings(data).map((r) => [r.player.id, r.rating]));
   const together = (x: Player, y: Player) => {
     const key = pairKey([x.id, y.id]);
-    const ms = data.matches.filter((m) => sidePair(m, "A")?.key === key || sidePair(m, "B")?.key === key);
-    return { count: ms.length, last: ms.map((m) => m.playedOn).sort().at(-1) ?? null };
+    return data.matches.filter((m) => sidePair(m, "A")?.key === key || sidePair(m, "B")?.key === key);
   };
   const [p0, p1, p2, p3] = four;
   const splits: [[Player, Player], [Player, Player]][] = [
@@ -509,14 +508,14 @@ export function pairingOptions(data: LeagueData, four: Player[]): PairingOption[
   ];
   return splits
     .map(([teamA, teamB]) => {
-      const ta = together(...teamA);
-      const tb = together(...teamB);
+      // A match where both partnerships played (the usual case) counts once.
+      const ms = [...new Set([...together(...teamA), ...together(...teamB)])];
       const avg = (t: Player[]) => t.reduce((s, p) => s + (ratings.get(p.id) ?? START_RATING), 0) / t.length;
       return {
         teamA,
         teamB,
-        timesTogether: ta.count + tb.count,
-        lastTogether: [ta.last, tb.last].filter((x): x is string => !!x).sort().at(-1) ?? null,
+        timesTogether: ms.length,
+        lastTogether: ms.map((m) => m.playedOn).sort().at(-1) ?? null,
         teamAWinChance: 1 / (1 + 10 ** ((avg(teamB) - avg(teamA)) / 400)),
       };
     })
