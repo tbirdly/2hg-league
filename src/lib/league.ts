@@ -396,6 +396,8 @@ export function cardPickPlayerCounts(data: LeagueData, kind: CardPickKind) {
 
 export const START_RATING = 1500;
 const K_FACTOR = 32;
+/** A 2-1 win moves ratings two-thirds as much as a 2-0 sweep. */
+const CLOSE_MATCH_WEIGHT = 2 / 3;
 
 export type RatingPoint = { matchId: number; playedOn: string; rating: number; change: number };
 export type PlayerRating = { player: Player; rating: number; peak: number; history: RatingPoint[] };
@@ -406,7 +408,8 @@ function chronological(matches: FullMatch[]) {
 
 /**
  * Elo-style ratings for players. A team's strength is the average of its two players' ratings, so
- * beating a stronger pair earns more, and both teammates gain or lose the same amount.
+ * beating a stronger pair earns more, and both teammates gain or lose the same amount. A sweep (2-0)
+ * counts in full; a match that went to three games (2-1) counts for two-thirds.
  */
 export function playerRatings(data: LeagueData): PlayerRating[] {
   const state = new Map<number, PlayerRating>(
@@ -419,7 +422,8 @@ export function playerRatings(data: LeagueData): PlayerRating[] {
     const b = team("B");
     const avg = (xs: PlayerRating[]) => xs.reduce((sum, x) => sum + x.rating, 0) / xs.length;
     const expectedA = 1 / (1 + 10 ** ((avg(b) - avg(a)) / 400));
-    const change = K_FACTOR * ((m.winner === "A" ? 1 : 0) - expectedA);
+    const sweep = Math.min(m.score.A, m.score.B) === 0;
+    const change = K_FACTOR * (sweep ? 1 : CLOSE_MATCH_WEIGHT) * ((m.winner === "A" ? 1 : 0) - expectedA);
     for (const [members, delta] of [
       [a, change],
       [b, -change],
