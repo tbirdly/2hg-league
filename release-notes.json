@@ -1,5 +1,11 @@
 [
   {
+    "id": "2026-12-23-elo-on-standings",
+    "notes": [
+      "Standings now show each player's Elo up front, with how much it moved in their last match (▲/▼). Teams show their combined Elo too."
+    ]
+  },
+  {
     "id": "2026-12-23-ratings-count-games",
     "notes": [
       "Ratings now count games won: a 2-0 sweep moves ratings fully, a 2-1 win about two-thirds as much. Past matches were recalculated, so ratings shifted a bit.",

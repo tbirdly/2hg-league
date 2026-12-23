@@ -8,7 +8,9 @@ export default async function Home() {
   await connection();
   const data = await loadLeague();
   const players = playerStandings(data);
-  const ratings = new Map(playerRatings(data).map((r) => [r.player.id, r.rating]));
+  const elo = playerRatings(data);
+  const ratings = new Map(elo.map((r) => [r.player.id, r.rating]));
+  const lastChange = new Map(elo.map((r) => [r.player.id, r.history.at(-1)?.change]));
   const teams = teamStandings(data);
   const recent = data.matches.slice(0, 6);
 
@@ -31,7 +33,7 @@ export default async function Home() {
                       {s.player.name}
                     </Link>
                   </td>
-                  <RecordCells r={s.record} rating={ratings.get(s.player.id)} />
+                  <RecordCells r={s.record} rating={ratings.get(s.player.id)} ratingChange={lastChange.get(s.player.id)} />
                 </tr>
               ))}
             </tbody>
@@ -47,7 +49,12 @@ export default async function Home() {
             <ul className="divide-y divide-line/60 text-sm">
               {teams.map((t) => (
                 <li key={t.pair.key} className="flex items-center justify-between py-2">
-                  <span>{pairName(t.pair)}</span>
+                  <span>
+                    {pairName(t.pair)}{" "}
+                    <span className="num text-xs text-muted" title="Team Elo: average of both players' ratings">
+                      {Math.round(t.pair.players.reduce((sum, p) => sum + (ratings.get(p.id) ?? 1500), 0) / t.pair.players.length)} Elo
+                    </span>
+                  </span>
                   <span className="num text-muted">
                     <span className="text-text">
                       {t.record.matchWins}-{t.record.matchLosses}

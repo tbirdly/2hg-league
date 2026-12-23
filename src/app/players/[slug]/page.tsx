@@ -38,7 +38,7 @@ export default async function PlayerPage({ params }: PageProps<"/players/[slug]"
 
   const tiles = [
     { label: "Rank", value: `#${rank}` },
-    { label: "Rating", value: `${Math.round(rating.rating)}`, hint: `#${ratingRank} by rating · peak ${Math.round(rating.peak)}` },
+    { label: "Elo", value: `${Math.round(rating.rating)}`, hint: `#${ratingRank} by Elo · peak ${Math.round(rating.peak)}` },
     { label: "Match record", value: `${r.matchWins}-${r.matchLosses}` },
     { label: "Match win %", value: fmtPct(pct(r.matchWins, r.matchLosses)) },
     { label: "Game record", value: `${r.gameWins}-${r.gameLosses}` },
@@ -72,7 +72,7 @@ export default async function PlayerPage({ params }: PageProps<"/players/[slug]"
       </div>
 
       {rating.history.length > 1 && (
-        <Card title="Rating over time">
+        <Card title="Elo over time">
           <Sparkline values={[START_RATING, ...rating.history.map((h) => h.rating)]} base={START_RATING} />
           <p className="mt-2 text-xs text-muted">
             Starts at {START_RATING}. Beating a stronger pair earns more; losing to a weaker pair costs more.

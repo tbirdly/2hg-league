@@ -69,12 +69,18 @@ export function Streak({ value }: { value: string }) {
   return <span className={value.startsWith("W") ? "text-win" : "text-loss"}>{value}</span>;
 }
 
-export function RecordCells({ r, rating }: { r: Record_; rating?: number }) {
+export function RecordCells({ r, rating, ratingChange }: { r: Record_; rating?: number; ratingChange?: number }) {
+  const change = ratingChange === undefined ? 0 : Math.round(ratingChange);
   return (
     <>
       {rating !== undefined && (
-        <td className="num px-2 py-2 text-right text-muted" title="Rating">
-          {Math.round(rating)}
+        <td className="num whitespace-nowrap px-2 py-2 text-right" title="Elo rating (change in their last match)">
+          <span className="font-semibold">{Math.round(rating)}</span>
+          {change !== 0 && (
+            <span className={`ml-1 text-xs ${change > 0 ? "text-win" : "text-loss"}`}>
+              {change > 0 ? `▲${change}` : `▼${-change}`}
+            </span>
+          )}
         </td>
       )}
       <td className="num hidden px-2 py-2 text-right sm:table-cell">{r.matchesPlayed}</td>
@@ -96,12 +102,12 @@ export function RecordCells({ r, rating }: { r: Record_; rating?: number }) {
 export function RecordHead({ first, rating }: { first: string; rating?: boolean }) {
   return (
     <thead>
-      <tr className="border-b border-line text-left text-xs uppercase tracking-wider text-muted">
+      <tr className="border-b border-line whitespace-nowrap text-left text-xs uppercase tracking-wider text-muted">
         <th className="w-8 px-2 py-2">#</th>
         <th className="px-2 py-2">{first}</th>
         {rating && (
-          <th className="px-2 py-2 text-right" title="Elo-style rating, starts at 1500">
-            Rating
+          <th className="px-2 py-2 text-right" title="Elo rating: starts at 1500, goes up with wins and down with losses (more for upsets and sweeps)">
+            Elo
           </th>
         )}
         <th className="hidden px-2 py-2 text-right sm:table-cell" title="Matches played">MP</th>
