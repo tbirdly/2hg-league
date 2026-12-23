@@ -43,6 +43,13 @@
       "when": 1797046454684,
       "tag": "0005_kids_present",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798033284666,
+      "tag": "0006_announced_releases",
+      "breakpoints": true
     }
   ]
 }

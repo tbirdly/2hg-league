@@ -12,6 +12,7 @@ Teams change every session, so the site keeps a record for each **player** (the 
 - MIC (Most Impactful Card) and LIC (Least Impactful Card) for each match, with card search and images from Scryfall, plus who played each
 - Player pages: record with each teammate, win rate by color, MIC and LIC counts
 - Teams: record for every pairing and head-to-head results
+- Discord release notes: add an entry to release-notes.json; it is posted once after the next production deploy
 - Ratings: Elo-style player ratings (start at 1500; team strength is the average of both players, K = 32; a 2-1 win counts two-thirds as much as a 2-0 sweep)
 - Pairings page: suggests teams for the next match so partners rotate, with a button that pre-fills the match form
 - Life counter (/life): full-screen phone counter for both teams (starts at 30), tracks the best of 3 and fills in the match form when it ends

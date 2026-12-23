@@ -137,3 +137,9 @@ export const gameOnDays = pgTable("game_on_days", {
   day: date("day").notNull().unique(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
+
+/** Release notes (from release-notes.json) already posted to Discord, so each is posted once. */
+export const announcedReleases = pgTable("announced_releases", {
+  id: text("id").primaryKey(),
+  postedAt: timestamp("posted_at").defaultNow().notNull(),
+});
